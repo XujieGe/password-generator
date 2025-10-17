@@ -51,3 +51,15 @@ button#generate-btn{
 .strength-fill{
   height:100%;width:50%;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width .25s ease;
 }
+
+.password-box button:hover {
+  color: #334155; /* hover 时颜色加深 */
+  transform: scale(1.1); /* 稍微放大一点 */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#generate-btn:hover {
+  filter: brightness(1.1); /* hover 时整体变亮 */
+  transform: translateY(-2px); /* 稍微上浮一点 */
+  transition: all 0.25s ease;
+}
