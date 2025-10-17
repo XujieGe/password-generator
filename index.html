@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1>Password Generator</h1>
+      <div class="divider"></div>
+
+      <div class="password-box">
+        <input id="password" readonly />
+        <button id="copy-btn" title="Copy password"><i class="far fa-copy"></i></button>
+      </div>
+
+      <div class="controls">
+        <div class="range-control">
+          <label>Password Length</label>
+          <div class="range-input">
+            <input id="length" type="range" min="4" max="64" value="12" />
+            <span id="length-value">12</span>
+          </div>
+        </div>
+
+        <div class="checkboxes">
+          <label>Include Uppercase <input id="uppercase" type="checkbox" checked /></label>
+          <label>Include Lowercase <input id="lowercase" type="checkbox" checked /></label>
+          <label>Include Numbers <input id="numbers" type="checkbox" checked /></label>
+          <label>Include Symbols <input id="symbols" type="checkbox" /></label>
+        </div>
+
+        <button id="generate-btn"><i class="fas fa-key"></i> Generate Password</button>
+
+        <div class="strength-section">
+          <span>Password Strength:</span>
+          <span id="strength-label">Medium</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+:root{
+  --gradient: linear-gradient(135deg,#3b82f6,#8b5cf6);
+  --bg: #1e293b;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;}
+body{
+  background:linear-gradient(160deg,#1e3a8a,#312e81);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+}
+.card{
+  background:var(--card-bg);
+  border-radius:14px;
+  padding:28px;
+  width:320px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.15);
+}
+h1{text-align:center;color:var(--text);margin-bottom:10px;}
+.divider{width:80px;height:2px;background:var(--gradient);margin:0 auto 20px;}
+.password-box{
+  display:flex;align-items:center;background:#f1f5f9;border-radius:8px;padding:8px 12px;margin-bottom:18px;
+}
+.password-box input{
+  border:0;outline:none;background:transparent;flex:1;color:var(--text);font-size:16px;
+}
+.password-box button{
+  border:0;background:none;cursor:pointer;color:var(--muted);
+}
+.controls label{color:var(--text);font-size:14px;}
+.range-control{margin-bottom:14px;}
+.range-input{display:flex;align-items:center;justify-content:space-between;}
+input[type=range]{width:70%;}
+.checkboxes label{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f8fafc;padding:8px 10px;border-radius:6px;margin-bottom:8px;
+}
+button#generate-btn{
+  margin-top:10px;width:100%;padding:10px;border:0;border-radius:8px;
+  color:#fff;font-weight:600;font-size:15px;
+  background:var(--gradient);cursor:pointer;
+}
+.strength-section{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:16px;font-size:14px;color:var(--muted);
+}
+.strength-bar{
+  background:#e2e8f0;height:8px;border-radius:8px;margin-top:6px;overflow:hidden;
+}
+.strength-fill{
+  height:100%;width:50%;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width .25s ease;
+}

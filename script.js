@@ -1,0 +1,11 @@
+const passwordInput=document.getElementById('password');const lengthSlider=document.getElementById('length');const lengthDisplay=document.getElementById('length-value');const uppercase=document.getElementById('uppercase');const lowercase=document.getElementById('lowercase');const numbers=document.getElementById('numbers');const symbols=document.getElementById('symbols');const generateBtn=document.getElementById('generate-btn');const copyBtn=document.getElementById('copy-btn');const strengthLabel=document.getElementById('strength-label');const strengthFill=document.querySelector('.strength-fill');
+
+const upper="ABCDEFGHIJKLMNOPQRSTUVWXYZ";const lower="abcdefghijklmnopqrstuvwxyz";const num="0123456789";const sym="!@#$%^&*()-_=+[]{}|;:,.<>?/";
+
+lengthDisplay.textContent=lengthSlider.value;lengthSlider.oninput=()=>lengthDisplay.textContent=lengthSlider.value;
+
+generateBtn.onclick=()=>{const len=Number(lengthSlider.value);let pools="";if(uppercase.checked)pools+=upper;if(lowercase.checked)pools+=lower;if(numbers.checked)pools+=num;if(symbols.checked)pools+=sym;if(!pools)return alert('Please select at least one option.');let pwd="";const arr=new Uint32Array(len);crypto.getRandomValues(arr);for(let i=0;i<len;i++){pwd+=pools[arr[i]%pools.length];}passwordInput.value=pwd;updateStrength(pwd);} 
+
+copyBtn.onclick=()=>{if(!passwordInput.value)return;navigator.clipboard.writeText(passwordInput.value);copyBtn.innerHTML='<i class="fas fa-check"></i>';setTimeout(()=>copyBtn.innerHTML='<i class="far fa-copy"></i>',1200);}
+
+function updateStrength(pwd){let score=0;if(/[A-Z]/.test(pwd))score+=15;if(/[a-z]/.test(pwd))score+=15;if(/[0-9]/.test(pwd))score+=15;if(/[!@#$%^&*()\-_=+\[\]{}|;:,.<>?/]/.test(pwd))score+=15;score+=Math.min(40,pwd.length*2);let label='Weak',color='linear-gradient(90deg,#ef4444,#f87171)';if(score>70){label='Strong';color='linear-gradient(90deg,#22c55e,#86efac)';}else if(score>40){label='Medium';color='linear-gradient(90deg,#f59e0b,#facc15)';}strengthLabel.textContent=label;strengthFill.style.width=Math.min(score,100)+'%';strengthFill.style.background=color;}
